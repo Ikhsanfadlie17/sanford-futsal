@@ -1,0 +1,104 @@
+:root {
+  --motion-quick: 160ms;
+  --motion-enter: 360ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.primary[aria-busy="true"] { gap: 8px; }
+.primary[aria-busy="true"]::before {
+  content: "";
+  inline-size: 14px;
+  block-size: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  .primary, .secondary, .danger, .slot, .quick-dates button, .venue-cta {
+    transition:
+      background-color var(--motion-quick) ease,
+      color var(--motion-quick) ease,
+      border-color var(--motion-quick) ease,
+      transform var(--motion-quick) var(--motion-ease);
+  }
+  .venue-cta:active, .primary:not(:disabled):active, .secondary:not(:disabled):active,
+  .slot:not(:disabled):active, .quick-dates button:not(:disabled):active { transform: scale(0.98); }
+
+  .venue-hero > img { animation: hero-frame 760ms var(--motion-ease) both; }
+  .venue-hero h1 { animation: title-enter 490ms var(--motion-ease) both; }
+  .venue-hero p, .venue-hero .venue-cta { animation: lift-in 420ms 95ms var(--motion-ease) both; }
+  .tracker-intro h1, .admin-hero[data-authenticated="true"] h1 { animation: title-enter 440ms var(--motion-ease) both; }
+  .rise-in { animation: lift-in var(--motion-enter) var(--motion-ease) both; }
+  .value-in { animation: value-emphasis 290ms var(--motion-ease) both; }
+
+  .venue-card {
+    transition: border-color var(--motion-quick) ease, box-shadow 220ms ease;
+  }
+  .venue-card-image img { transition: transform 500ms var(--motion-ease); }
+  .venue-card-link > span, .venue-cta > span {
+    display: inline-block;
+    transition: transform 220ms var(--motion-ease);
+  }
+  .venue-card:focus-visible .venue-card-image img { transform: scale(1.035); }
+  .venue-card:focus-visible .venue-card-link > span { transform: translate(2px, -2px); }
+  @media (hover: hover) and (pointer: fine) {
+    .venue-card:hover .venue-card-image img { transform: scale(1.035); }
+    .venue-card:hover .venue-card-link > span { transform: translate(2px, -2px); }
+    .venue-cta:hover > span { transform: translate(2px, 2px); }
+  }
+
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(108deg, transparent 20%, rgba(255, 255, 255, 0.64) 50%, transparent 80%);
+    animation: sweep 1050ms 120ms ease-in-out 2 both;
+  }
+  .primary[aria-busy="true"]::before { animation: turn 800ms linear 5; }
+  .calendar-entry { transition: background-color var(--motion-quick) ease; }
+
+  @supports (animation-timeline: view()) {
+    .venue-grid > .venue-card {
+      animation: card-in linear both;
+      animation-timeline: view();
+      animation-range: entry 2% cover 24%;
+    }
+  }
+}
+
+@keyframes hero-frame {
+  from { transform: scale(1.05); }
+  to { transform: scale(1); }
+}
+
+@keyframes title-enter {
+  from { opacity: 0.7; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lift-in {
+  from { opacity: 0.72; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes value-emphasis {
+  from { opacity: 0.75; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes card-in {
+  from { opacity: 0.82; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes turn {
+  to { transform: rotate(360deg); }
+}
